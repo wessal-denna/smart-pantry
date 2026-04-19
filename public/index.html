@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Ingredient Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo-area">
+          <span class="logo-icon">🥬</span>
+          <div>
+            <h1 class="site-title">Ingredient Manager</h1>
+            <p class="site-sub">Track freshness. Reduce waste.</p>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="badge badge-expired">Expired</span>
+          <span class="badge badge-critical">Critical</span>
+          <span class="badge badge-soon">Soon</span>
+          <span class="badge badge-normal">Fresh</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Add Ingredient Form -->
+      <section class="form-section">
+        <h2 class="section-title">Add Ingredient</h2>
+
+        <div class="form-grid" id="ingredient-form">
+          <div class="field-group">
+            <label for="name">Ingredient Name</label>
+            <input type="text" id="name" placeholder="e.g. Tomatoes" required />
+          </div>
+          <div class="field-group">
+            <label for="quantity">Quantity</label>
+            <input type="text" id="quantity" placeholder="e.g. 500g or 3 pcs" required />
+          </div>
+          <div class="field-group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="">— Select —</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Meat">Meat</option>
+              <option value="Grains">Grains</option>
+              <option value="Spices">Spices</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="expiry_date">Expiry Date</label>
+            <input type="date" id="expiry_date" required />
+          </div>
+          <div class="field-group full-width">
+            <button class="btn-add" onclick="addIngredient()">＋ Add to Pantry</button>
+          </div>
+        </div>
+
+        <!-- Feedback message -->
+        <div id="form-message" class="form-message hidden"></div>
+      </section>
+
+      <!-- Edit Modal -->
+      <div class="modal-overlay hidden" id="edit-modal">
+        <div class="modal-box">
+          <h3 class="modal-title">Edit Ingredient</h3>
+          <input type="hidden" id="edit-id" />
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="edit-name">Name</label>
+              <input type="text" id="edit-name" />
+            </div>
+            <div class="field-group">
+              <label for="edit-quantity">Quantity</label>
+              <input type="text" id="edit-quantity" />
+            </div>
+            <div class="field-group">
+              <label for="edit-category">Category</label>
+              <select id="edit-category">
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Meat">Meat</option>
+                <option value="Grains">Grains</option>
+                <option value="Spices">Spices</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="edit-expiry">Expiry Date</label>
+              <input type="date" id="edit-expiry" />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-save" onclick="saveEdit()">Save Changes</button>
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ingredients Table -->
+      <section class="table-section">
+        <div class="table-header-row">
+          <h2 class="section-title">Your Pantry</h2>
+          <span id="item-count" class="item-count">— items</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="ingredients-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Category</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr id="empty-row">
+                <td colspan="7" class="empty-state">No ingredients yet. Add one above!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      Smart Ingredient Manager &mdash; built with Node.js &amp; Express
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
